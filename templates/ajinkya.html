@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Query Translator</title>
+  <link rel="stylesheet" href="../static/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+  <!-- Header with Title -->
+  <header>
+    <h2>Query Translator</h2>
+  </header>
+
+  <!-- Animated Text -->
+  <div class="terminal-animation">
+    <span id="animatedText"></span><span class="cursor">|</span>
+  </div>
+
+  <!-- Main Content -->
+  <div class="content">
+    <!-- Search and File Upload Section -->
+    <section class="search-section">
+      <label for="fileInput" class="file-label">
+        <i class="fas fa-file-upload"></i>
+      </label>
+      <input type="file" id="fileInput" multiple accept=".csv" hidden>
+      <div class="search-bar">
+        <input type="text" placeholder="Upload your data and ask your query..." id="searchInput">
+        <button type="submit" id="searchButton">
+            <i class="fa fa-arrow-circle-up" style="font-size:24px"></i>
+        </button>
+      </div>
+      <div id="uploadedFilesList"></div> <!-- Display list of uploaded files -->
+      <div id="errorMessage" style="color: red;"></div> <!-- Display error message -->
+    </section>
+
+    <!-- Hyperlink Boxes Section -->
+    <section class="box-section">
+      <div class="box">
+        <a href="https://datalemur.com/" target="_blank">Practice SQL</a>
+      </div>
+      <div class="box">
+        <a href="https://leetcode.com/studyplan/30-days-of-pandas/" target="_blank">Practice Pandas</a>
+      </div>
+      <div class="box">
+        <a href="https://www.geeksforgeeks.org/sql-tutorial/" target="_blank">Learn SQL</a>
+      </div>
+      <div class="box">
+        <a href="https://www.geeksforgeeks.org/pandas-tutorial/" target="_blank">Learn Pandas</a>
+      </div>
+    </section>
+  </div>
+
+  <!-- Chatbot at the bottom -->
+  <div class="chatbot-popup" id="chatbotPopup">
+    <div class="chatbot-header">
+      <h3>Chat with Me</h3>
+      <span id="closeBtn">&times;</span>
+    </div>
+    <div class="chatbot-body">
+      <textarea placeholder="Type your message..."></textarea>
+      <button>Send</button>
+    </div>
+  </div>
+
+  <div class="chatbot-icon" id="chatbotIcon">
+    <img src="https://media.istockphoto.com/id/172226971/photo/neon-speech-bubble.jpg?s=612x612&w=0&k=20&c=F2Q-swZfT3JT3aUGcc-zNU-tc3fNiye_tdjFfL7LM4A=" alt="Chatbot Icon" style="background-color: transparent;">
+  </div>
+
+  <script src="../static/script.js"></script>
+</body>
+</html>

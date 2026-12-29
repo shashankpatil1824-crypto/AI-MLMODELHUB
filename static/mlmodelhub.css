@@ -1,0 +1,325 @@
+body {
+    margin: 0;
+    font-family: 'Courier New', Courier, monospace; /* Terminal-like font */
+    background-color: #000; /* Black background */
+    color: #4CAF50; /* Green text */
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background-color: #000; /* Black background to match terminal theme */
+    border-bottom: 2px solid #00FF00; /* Green border at the bottom of the header */
+}
+
+.logo h1 {
+    margin: 0;
+    font-size: 24px;
+    color: #4CAF50; /* Green text */
+}
+
+nav {
+    display: flex;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 15px;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links li {
+    display: inline;
+}
+
+.nav-links a {
+    color: #4CAF50; /* Green text */
+    text-decoration: none;
+    font-size: 18px;
+    padding: 5px 10px;
+    transition: background-color 0.3s, color 0.3s; /* Smooth transition for hover effect */
+}
+
+.nav-links a:hover {
+    background-color: #4CAF50; /* Green background on hover */
+    color: #000; /* Black text on hover */
+    border-radius: 10px;
+}
+/* Typewriter container styling */
+.typewriter-container {
+    text-align: center;
+    padding: 50px 20px;
+    color: #4CAF50; /* Green text */
+    font-family: 'Courier New', Courier, monospace; /* Terminal font */
+}
+
+.typewriter-heading {
+    font-size: 48px; /* Large heading */
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+#typewriter-subheading {
+    font-size: 24px; /* Subheading font size */
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+#typewriter-paragraph {
+    font-size: 20px;
+    white-space: pre-wrap; /* Preserve line breaks */
+    display: inline-block;
+}
+/* Features Section */
+.features-section {
+    padding: 50px 20px;
+    text-align: center;
+    background-color: #111;
+    color: #4CAF50;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+.features-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    justify-content: center;
+}
+
+.feature-box {
+    width: 200px;
+    padding: 20px;
+    border: 1px solid #00FF00;
+    border-radius: 10px;
+    background-color: #222;
+    color: #4CAF50;
+    font-family: 'Courier New', Courier, monospace;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out, transform 0.3s, box-shadow 0.3s;
+    text-decoration: none;
+}
+
+.feature-box.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.feature-box img {
+    width: 100%;
+    height: auto;
+    margin-bottom: 15px;
+    border-radius: 5px;
+}
+
+.feature-box h3 {
+    margin: 10px 0;
+    font-size: 18px;
+}
+
+.feature-box p {
+    font-size: 14px;
+    color: #4CAF50;
+}
+
+.feature-box:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 20px rgba(0, 255, 0, 0.3);
+}
+/* About Us Section */
+.about-section {
+    padding: 50px 20px;
+    background-color: #111;
+    color: #4CAF50;
+    font-family: 'Courier New', Courier, monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.about-container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 30px;
+    max-width: 900px;
+    width: 100%;
+}
+
+.about-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.about-image img {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    border: 3px solid #00FF00; /* Green border for circle */
+    object-fit: cover;
+}
+
+.about-content {
+    flex: 2;
+    text-align: left;
+}
+
+.about-content h2 {
+    font-size: 24px;
+    color: #4CAF50;
+}
+
+.about-content p {
+    font-size: 16px;
+    color: #4CAF50;
+    line-height: 1.6;
+    margin: 10px 0;
+}
+/* Future Scope Section */
+.future-scope-section {
+    padding: 50px 20px;
+    background-color: #000;
+    color: #4CAF50;
+    font-family: 'Courier New', Courier, monospace;
+    text-align: center;
+}
+
+.future-scope-section h2 {
+    font-size: 28px;
+    margin-bottom: 30px;
+    color: #4CAF50;
+}
+
+.scope-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.scope-box {
+    background-color: #111;
+    border: 2px solid #00FF00;
+    border-radius: 10px;
+    width: 250px;
+    padding: 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.scope-box:hover {
+    transform: translateY(-10px);
+    box-shadow: 0px 4px 15px rgba(0, 255, 0, 0.5);
+}
+
+.scope-box img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.scope-box h3 {
+    font-size: 18px;
+    color: #4CAF50;
+    margin-bottom: 10px;
+}
+
+.scope-box p {
+    font-size: 14px;
+    color: #4CAF50;
+    line-height: 1.4;
+}
+/* Feedback Section */
+.feedback-section {
+    padding: 50px 20px;
+    background-color: #000;
+    color: #4CAF50;
+    font-family: 'Courier New', Courier, monospace;
+    text-align: center;
+}
+
+.feedback-section h2 {
+    font-size: 28px;
+    color: #4CAF50;
+    margin-bottom: 30px;
+}
+
+.feedback-form {
+    max-width: 500px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+label {
+    font-size: 16px;
+    color: #4CAF50;
+    display: block;
+    margin-bottom: 5px;
+}
+
+input[type="text"], input[type="email"], textarea {
+    width: 100%;
+    padding: 10px;
+    font-size: 16px;
+    color: #000;
+    background-color: #f0f0f0;
+    border: 2px solid #00FF00;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+.submit-btn {
+    background-color: #4CAF50;
+    color: #000;
+    font-size: 18px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.submit-btn:hover {
+    background-color: #009900;
+}
+
+/* Footer Section */
+.footer {
+    padding: 20px;
+    background-color: #000;
+    text-align: center;
+    border-top: 2px solid #00FF00;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 10px;
+}
+
+.social-links a {
+    color: #4CAF50;
+    font-size: 24px;
+    transition: color 0.3s;
+}
+
+.social-links a:hover {
+    color: #009900;
+}
+
+
+

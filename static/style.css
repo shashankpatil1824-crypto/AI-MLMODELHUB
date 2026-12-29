@@ -1,0 +1,229 @@
+/* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Courier New', Courier, monospace;
+  }
+  
+  body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: #121212;
+    color: white;
+    height: 100vh;
+  }
+  
+  header {
+    position: absolute;
+    top: 30px;
+    left: 70px;
+  }
+  
+  header h2 {
+    color: #4CAF50;
+    font-size: 24px;
+  }
+  
+  /* Terminal Animation for Title */
+  .terminal-animation {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 30px;
+    color: #4CAF50;
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+  }
+  
+  .cursor {
+    font-weight: bold;
+    font-size: 28px;
+    color: #4CAF50;
+    animation: blink 1s infinite;
+  }
+  
+  @keyframes blink {
+    0% { opacity: 1; }
+    50% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+  
+  /* Main Content */
+  .content {
+    text-align: center;
+    width: 100%;
+  }
+  
+  .search-section {
+    margin-top: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .search-bar {
+    display: flex;
+    align-items: center;
+    width: 650px;
+    background-color: #333;
+    border-radius: 20px;
+    padding: 5px;
+    margin-right: 10px;
+  }
+  
+  .search-bar input[type="text"] {
+    background-color: transparent;
+    font-size: larger;
+    border: none;
+    color: rgb(84, 188, 110);
+    width: 100%;
+    padding: 10px;
+    outline: none;
+  }
+  
+  .search-bar button {
+    background-color: #4CAF50;
+    border: none;
+    /* color: white; */
+    padding: 5px;
+    border-radius: 30px;
+    cursor: pointer;
+  }
+  
+  .file-label {
+    font-size: 24px;
+    margin-right: 10px;
+    cursor: pointer;
+    color: #4CAF50;
+  }
+  
+  /* Box Section */
+  .box-section {
+    display: flex;
+    justify-content: center;
+    margin-top: 60px;
+  }
+  
+  .box {
+    background-color: #333;
+    padding: 20px;
+    margin: 0 30px;
+    border-radius: 8px;
+    width: 150px;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+  }
+  
+  .box a {
+    text-decoration: none;
+    color: #4CAF50;
+    font-size: 18px;
+    font-weight: bold;
+  }
+  
+  .box:hover {
+    background-color: #5da660;
+  }
+
+  
+  .box:hover a {
+    color: white;
+    font-size: larger;
+  }
+  
+  /* Chatbot Icon */
+  .chatbot-icon {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    cursor: pointer;
+  }
+  
+  .chatbot-icon img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+  }
+  
+  @keyframes blink {
+    50% { opacity: 0; }
+  }
+/* Adjust the chatbot image size and positioning */
+#chatbotIcon img {
+    width: 70px;
+    height: 70px;
+    cursor: pointer;
+    border: 1px solid rgb(89, 198, 89);
+    border-radius: 20px;
+  }
+  
+  /* Chatbot popup visibility settings */
+  #chatbotPopup {
+    display: none; /* Hidden by default */
+    position: fixed;
+    bottom: 80px;
+    right: 20px;
+    width: 300px;
+    background-color: #222;
+    color: rgb(255, 255, 255);
+    border-radius: 8px;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.5);
+  }
+  
+  /* Additional styling for chatbot popup */
+  .chatbot-header {
+    padding: 10px;
+    background-color: #333;
+    color: rgb(47, 165, 71);
+    display: flex;
+    justify-content: space-between;
+  }
+  
+  .chatbot-body {
+    padding: 10px;
+  }
+  
+  .chatbot-body textarea {
+    width: 100%;
+    height: 100px;
+    margin-bottom: 10px;
+    padding: 10px;
+    background-color: #444;
+    color: white;
+    border: none;
+    border-radius: 4px;
+  }
+  
+  .chatbot-body button {
+    padding: 8px 16px;
+    background-color: #27aa32;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+  }
+  
+  .cursor {
+    display: inline-block;
+    animation: blink 0.8s steps(2) infinite;
+  }
+  
+  @keyframes blink {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0;
+    }
+  }
+  
+  /* File label styling */
+  .file-label {
+    cursor: pointer;
+    margin-right: 10px;
+    font-size: 20px;
+  }
+  

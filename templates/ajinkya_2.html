@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Query Translator</title>
+  <link rel="stylesheet" href="../static/style2.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+  <header>
+    <h2>Query Translator</h2>
+  </header>
+
+  <div class="content" id="animatedText">
+    <div class="block-container">
+      <div class="terminal-animation" id="sqlBlock">
+        <h2>SQL</h2><br>
+        <pre><span id="sqlCode" class="typewriter">{{ sql_code }}</span></pre>
+      </div>
+      <div class="terminal-animation description" id="sqlDescription">
+        <span id="sqlDesc">{{ sql_d }}</span>
+      </div>
+    </div>
+    <div class="block-container">
+      <div class="terminal-animation" id="pandasBlock">
+        <h2>Pandas</h2><br>
+        <pre><span id="pandasCode" class="typewriter">{{ pandas_code }}</span></pre>
+      </div>
+      <div class="terminal-animation description" id="pandasDescription">
+        <span id="pandasDesc">{{ pandas_d }}</span>
+      </div>
+    </div>    
+  </div>
+
+  <div class="content">
+    <section class="search-section">
+      <label for="fileInput" class="file-label">
+        <i class="fas fa-file-upload"></i>
+      </label>
+      <input type="file" id="fileInput" multiple accept=".csv" hidden>
+      <div class="search-bar">
+        <input type="text" placeholder="Upload your data and ask your query..." id="searchInput">
+        <button type="submit" id="searchButton">
+          <i class="fa fa-arrow-circle-up" style="font-size:24px"></i>
+        </button>
+      </div>
+      <div id="uploadedFilesList"></div>
+      <div id="errorMessage" style="color: red;"></div>
+    </section>
+  </div>
+
+  <div class="chatbot-popup" id="chatbotPopup" style="display: none;">
+    <div class="chatbot-header">
+      <h3>Chat with Me</h3>
+      <span id="closeBtn">&times;</span>
+    </div>
+    <div class="chatbot-body">
+      <textarea placeholder="Type your message..."></textarea>
+      <button>Send</button>
+    </div>
+  </div>
+
+  <div class="chatbot-icon" id="chatbotIcon">
+    <img src="https://media.istockphoto.com/id/172226971/photo/neon-speech-bubble.jpg?s=612x612&w=0&k=20&c=F2Q-swZfT3JT3aUGcc-zNU-tc3fNiye_tdjFfL7LM4A=" alt="Chatbot Icon" style="background-color: transparent;">
+  </div>
+
+  <script src="../static/script2.js"></script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Baseline Model Creator</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <link rel="stylesheet" href="../static/Baseline2.css">
+</head>
+<body>
+  <!-- Header with Title -->
+  <header>
+    <h2>Baseline Model Creator</h2>
+  </header>
+
+  <!-- Back Button -->
+  <button class="back-button" onclick="window.history.back();">Back</button>
+
+  <!-- Typewriting Code Box -->
+  <div class="terminal-animation">
+    <div class="code-box">
+      <button class="copy-button" onclick="copyCode()">Copy Code</button>
+      <pre><span id="animatedCode"></span><span class="cursor">|</span></pre>
+    </div>
+    <!-- Button to open Pandas Profiling Report -->
+  </div>
+  {% if profile_url %}
+  <div>
+    <a href="{{ profile_url }}" target="_blank">
+      <button>View Data Profile Report</button>
+    </a>
+  </div>
+  {% endif %}
+
+  <!-- Display Generated Graphs -->
+  {% if graph_files %}
+  <div class="graph-container">
+    <h3>NLP Graphs</h3>
+    {% for graph in graph_files %}
+      <img src="{{ url_for('static', filename='charts/' + graph) }}" alt="NLP Graph">
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <!-- Chatbot at the bottom -->
+  <div class="chatbot-popup" id="chatbotPopup">
+    <div class="chatbot-header">
+      <h3>Chat with Me</h3>
+      <span id="closeBtn">&times;</span>
+    </div>
+    <div class="chatbot-body">
+      <textarea placeholder="Type your message..."></textarea>
+      <button>Send</button>
+    </div>
+  </div>
+
+  <div class="chatbot-icon" id="chatbotIcon">
+    <img src="https://media.istockphoto.com/id/172226971/photo/neon-speech-bubble.jpg?s=612x612&w=0&k=20&c=F2Q-swZfT3JT3aUGcc-zNU-tc3fNiye_tdjFfL7LM4A=" alt="Chatbot Icon" style="background-color: transparent;">
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      const code = {{ code | tojson | safe }};
+      let index = 0;
+      const speed = 50;
+      const animatedCode = document.getElementById("animatedCode");
+
+      function typeWriter() {
+        if (index < code.length) {
+          if (code.charAt(index) === '\n') {
+            animatedCode.innerHTML += '<br>';
+          } else if (code.charAt(index) === ' ') {
+            animatedCode.innerHTML += '&nbsp;';
+          } else {
+            animatedCode.innerHTML += code.charAt(index);
+          }
+          index++;
+          setTimeout(typeWriter, speed);
+        }
+      }
+
+      typeWriter();
+
+      // Chatbot popup toggle
+      const chatbotIcon = document.getElementById('chatbotIcon');
+      const chatbotPopup = document.getElementById('chatbotPopup');
+      const closeBtn = document.getElementById('closeBtn');
+
+      chatbotIcon.addEventListener('click', () => {
+        chatbotPopup.style.display = 'block';
+      });
+
+      closeBtn.addEventListener('click', () => {
+        chatbotPopup.style.display = 'none';
+      });
+    });
+    function copyCode() {
+      const codeElement = document.getElementById('animatedCode');
+      const range = document.createRange();
+      range.selectNode(codeElement);
+      window.getSelection().removeAllRanges();  // Clear any existing selections
+      window.getSelection().addRange(range);    // Select the code element
+      try {
+        document.execCommand('copy');
+        alert('Code copied to clipboard!');
+      } catch (err) {
+        alert('Failed to copy code');
+      }
+      window.getSelection().removeAllRanges();  // Deselect the code element
+    }
+  </script>
+</body>
+</html>

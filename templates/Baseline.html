@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Baseline Model Creator</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <link rel="stylesheet" href="../static/Baseline.css">
+</head>
+<body>
+  <!-- Header with Title -->
+  <header>
+    <h2>Baseline Model Creator</h2>
+  </header>
+
+  <!-- Animated Text -->
+  <div class="terminal-animation">
+    <span id="animatedText"></span><span class="cursor">|</span>
+  </div>
+
+  <!-- Main Content -->
+  <div class="content">
+    <!-- Form Section -->
+    <section class="form-section">
+      <form id="baselineForm" action="/baseline" method="POST" enctype="multipart/form-data">
+        <label for="fileInput" class="file-label">
+          <i class="fas fa-file-upload"></i> Upload File
+        </label>
+        <input type="file" id="fileInput" name="file" accept=".csv" required>
+
+        <label for="task">Task:</label>
+        <select id="task" name="task" required>
+          <option value="">Select Task</option>
+          <option value="Regression">Regression</option>
+          <option value="Classification">Classification</option>
+        </select>
+
+        <label for="target">Target Column:</label>
+        <input type="text" id="target" name="target" required>
+
+        <label for="nlp">Is NLP:</label>
+        <select id="nlp" name="nlp" required>
+          <option value="">Select</option>
+          <option value="yes">Yes</option>
+          <option value="no">No</option>
+        </select>
+
+        <button type="submit">Submit</button>
+      </form>
+    </section>
+  </div>
+
+  <!-- Chatbot at the bottom -->
+  <div class="chatbot-popup" id="chatbotPopup">
+    <div class="chatbot-header">
+      <h3>Chat with Me</h3>
+      <span id="closeBtn">&times;</span>
+    </div>
+    <div class="chatbot-body">
+      <textarea placeholder="Type your message..."></textarea>
+      <button>Send</button>
+    </div>
+  </div>
+
+  <div class="chatbot-icon" id="chatbotIcon">
+    <img src="https://media.istockphoto.com/id/172226971/photo/neon-speech-bubble.jpg?s=612x612&w=0&k=20&c=F2Q-swZfT3JT3aUGcc-zNU-tc3fNiye_tdjFfL7LM4A=" alt="Chatbot Icon" style="background-color: transparent;">
+  </div>
+
+  <script src="../static/Baseline.js"></script>
+</body>
+</html>
